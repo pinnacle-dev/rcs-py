@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 from .base_client import AsyncPinnacleBase, PinnacleBase
@@ -7,9 +8,27 @@ if typing.TYPE_CHECKING:
     from .wrapper.tools.client import AsyncEnhancedTools, EnhancedTools
 
 
+def _accept_base_url(base_class: type, kwargs: typing.Dict[str, typing.Any]) -> typing.Dict[str, typing.Any]:
+    """Keep base_url working when the generated client takes one URL per host.
+
+    Calls and conferences use their own host, so the generated client can take an
+    environment with a base and a voice URL instead of base_url. base_url still
+    sends every request to that one URL, as it always has.
+    """
+    if "base_url" not in kwargs or "base_url" in inspect.signature(base_class).parameters:
+        return kwargs
+    kwargs = dict(kwargs)
+    base_url = kwargs.pop("base_url")
+    if base_url is not None:
+        from .environment import PinnacleEnvironment
+
+        kwargs["environment"] = typing.cast(typing.Any, PinnacleEnvironment)(base=base_url, voice=base_url)
+    return kwargs
+
+
 class Pinnacle(PinnacleBase):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, **_accept_base_url(PinnacleBase, kwargs))
         self._enhanced_messages: typing.Optional["EnhancedMessages"] = None
         self._enhanced_tools: typing.Optional["EnhancedTools"] = None
 
@@ -32,7 +51,7 @@ class Pinnacle(PinnacleBase):
 
 class AsyncPinnacle(AsyncPinnacleBase):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, **_accept_base_url(AsyncPinnacleBase, kwargs))
         self._enhanced_messages: typing.Optional["AsyncEnhancedMessages"] = None
         self._enhanced_tools: typing.Optional["AsyncEnhancedTools"] = None
 
