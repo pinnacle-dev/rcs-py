@@ -45,6 +45,7 @@ class RawSimulateClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/simulate/user",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=SimulateUserParams, direction="write"
@@ -139,6 +140,7 @@ class AsyncRawSimulateClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/simulate/user",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=SimulateUserParams, direction="write"

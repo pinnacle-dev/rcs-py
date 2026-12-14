@@ -57,6 +57,7 @@ class RawSubmissionsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}/submissions/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -165,6 +166,7 @@ class AsyncRawSubmissionsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}/submissions/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

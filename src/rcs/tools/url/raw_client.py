@@ -55,6 +55,7 @@ class RawUrlClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/url",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "url": url,
@@ -150,6 +151,7 @@ class RawUrlClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"tools/url/{jsonable_encoder(link_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -245,6 +247,7 @@ class RawUrlClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"tools/url/{jsonable_encoder(link_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PUT",
             json={
                 "url": url,
@@ -347,6 +350,7 @@ class RawUrlClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/url/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -439,6 +443,7 @@ class AsyncRawUrlClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/url",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "url": url,
@@ -534,6 +539,7 @@ class AsyncRawUrlClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"tools/url/{jsonable_encoder(link_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -629,6 +635,7 @@ class AsyncRawUrlClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"tools/url/{jsonable_encoder(link_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PUT",
             json={
                 "url": url,
@@ -731,6 +738,7 @@ class AsyncRawUrlClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/url/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

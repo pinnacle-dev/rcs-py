@@ -58,6 +58,7 @@ class RawConversationsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "conversations/get",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=GetConversationParams, direction="write"
@@ -178,6 +179,7 @@ class RawConversationsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "conversations/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "brandId": brand_id,
@@ -277,6 +279,7 @@ class RawConversationsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "conversations/update",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "id": id,
@@ -409,6 +412,7 @@ class RawConversationsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"conversations/{jsonable_encoder(id)}/messages",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             params={
                 "pageIndex": page_index,
@@ -517,6 +521,7 @@ class AsyncRawConversationsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "conversations/get",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=GetConversationParams, direction="write"
@@ -637,6 +642,7 @@ class AsyncRawConversationsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "conversations/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "brandId": brand_id,
@@ -736,6 +742,7 @@ class AsyncRawConversationsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "conversations/update",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "id": id,
@@ -868,6 +875,7 @@ class AsyncRawConversationsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"conversations/{jsonable_encoder(id)}/messages",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             params={
                 "pageIndex": page_index,

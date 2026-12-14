@@ -46,6 +46,7 @@ class RawScheduleClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"messages/schedule/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             request_options=request_options,
         )
@@ -158,6 +159,7 @@ class AsyncRawScheduleClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"messages/schedule/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             request_options=request_options,
         )

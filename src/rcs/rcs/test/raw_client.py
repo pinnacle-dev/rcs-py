@@ -147,6 +147,7 @@ class RawTestClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "rcs/test/agents",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "displayName": display_name,
@@ -332,6 +333,7 @@ class RawTestClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "displayName": display_name,
@@ -482,6 +484,7 @@ class RawTestClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}/whitelist",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumber": phone_number,
@@ -606,6 +609,7 @@ class RawTestClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}/numbers",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "phoneNumber": phone_number,
@@ -803,6 +807,7 @@ class AsyncRawTestClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "rcs/test/agents",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "displayName": display_name,
@@ -988,6 +993,7 @@ class AsyncRawTestClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "displayName": display_name,
@@ -1138,6 +1144,7 @@ class AsyncRawTestClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}/whitelist",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumber": phone_number,
@@ -1262,6 +1269,7 @@ class AsyncRawTestClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"rcs/test/agents/{jsonable_encoder(agent_id)}/numbers",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "phoneNumber": phone_number,

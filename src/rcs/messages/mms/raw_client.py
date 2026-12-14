@@ -73,6 +73,7 @@ class RawMmsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/send/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -211,6 +212,7 @@ class RawMmsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/validate/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "mediaUrls": media_urls,
@@ -330,6 +332,7 @@ class AsyncRawMmsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/send/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -468,6 +471,7 @@ class AsyncRawMmsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/validate/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "mediaUrls": media_urls,

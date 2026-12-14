@@ -59,6 +59,7 @@ class RawAudiencesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "id": id,
@@ -169,6 +170,7 @@ class RawAudiencesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "name": name,
@@ -263,6 +265,7 @@ class RawAudiencesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             params={
                 "id": id,
@@ -373,6 +376,7 @@ class RawAudiencesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "id": id,
@@ -485,6 +489,7 @@ class RawAudiencesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -582,6 +587,7 @@ class AsyncRawAudiencesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "id": id,
@@ -692,6 +698,7 @@ class AsyncRawAudiencesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "name": name,
@@ -786,6 +793,7 @@ class AsyncRawAudiencesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             params={
                 "id": id,
@@ -896,6 +904,7 @@ class AsyncRawAudiencesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "id": id,
@@ -1008,6 +1017,7 @@ class AsyncRawAudiencesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

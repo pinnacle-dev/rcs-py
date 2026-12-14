@@ -61,6 +61,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/send/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(object_=request, annotation=RichMessage, direction="write"),
             headers={
@@ -199,6 +200,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/send/typing",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agentId": agent_id,
@@ -311,6 +313,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/validate/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=RcsValidateContent, direction="write"
@@ -415,6 +418,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/send/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(object_=request, annotation=RichMessage, direction="write"),
             headers={
@@ -553,6 +557,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/send/typing",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agentId": agent_id,
@@ -665,6 +670,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/validate/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(
                 object_=request, annotation=RcsValidateContent, direction="write"

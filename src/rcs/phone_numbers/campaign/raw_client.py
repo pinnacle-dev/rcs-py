@@ -66,6 +66,7 @@ class RawCampaignClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/attach-campaign",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phones": phones,
@@ -181,6 +182,7 @@ class RawCampaignClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/detach-campaign",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             json={
                 "phones": phones,
@@ -316,6 +318,7 @@ class AsyncRawCampaignClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/attach-campaign",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phones": phones,
@@ -431,6 +434,7 @@ class AsyncRawCampaignClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/detach-campaign",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             json={
                 "phones": phones,

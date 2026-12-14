@@ -57,6 +57,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "id": id,
@@ -174,6 +175,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumber": phone_number,
@@ -287,6 +289,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="PUT",
             json={
                 "id": id,
@@ -413,6 +416,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "contacts/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -511,6 +515,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "id": id,
@@ -628,6 +633,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumber": phone_number,
@@ -741,6 +747,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="PUT",
             json={
                 "id": id,
@@ -867,6 +874,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "contacts/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

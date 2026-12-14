@@ -84,6 +84,7 @@ class RawBlastClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/blast/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,
@@ -221,6 +222,7 @@ class RawBlastClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/blast/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,
@@ -359,6 +361,7 @@ class RawBlastClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/blast/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,
@@ -504,6 +507,7 @@ class AsyncRawBlastClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/blast/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,
@@ -641,6 +645,7 @@ class AsyncRawBlastClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/blast/mms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,
@@ -779,6 +784,7 @@ class AsyncRawBlastClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/blast/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "audienceId": audience_id,

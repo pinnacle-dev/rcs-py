@@ -67,6 +67,7 @@ class RawFaxesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "fax",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "limit": limit,
@@ -211,6 +212,7 @@ class RawFaxesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "fax",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -340,6 +342,7 @@ class RawFaxesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"fax/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -451,6 +454,7 @@ class RawFaxesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"fax/{jsonable_encoder(id)}/cancel",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -587,6 +591,7 @@ class AsyncRawFaxesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "fax",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "limit": limit,
@@ -731,6 +736,7 @@ class AsyncRawFaxesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "fax",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -862,6 +868,7 @@ class AsyncRawFaxesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"fax/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -975,6 +982,7 @@ class AsyncRawFaxesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"fax/{jsonable_encoder(id)}/cancel",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )

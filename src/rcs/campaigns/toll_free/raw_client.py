@@ -68,6 +68,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -159,6 +160,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/toll-free/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -253,6 +255,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/toll-free/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -347,7 +350,7 @@ class RawTollFreeClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/toll-free/submit).
 
@@ -395,6 +398,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/toll-free",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "brand": brand,
@@ -525,6 +529,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -631,6 +636,7 @@ class RawTollFreeClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -729,6 +735,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -820,6 +827,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/toll-free/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -914,6 +922,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/toll-free/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -1008,7 +1017,7 @@ class AsyncRawTollFreeClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/toll-free/submit).
 
@@ -1056,6 +1065,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/toll-free",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "brand": brand,
@@ -1186,6 +1196,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -1292,6 +1303,7 @@ class AsyncRawTollFreeClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/toll-free/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

@@ -68,6 +68,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/rcs/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -159,6 +160,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/rcs/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -253,6 +255,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/rcs/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -361,7 +364,7 @@ class RawRcsClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/rcs/submit).
         </Note>
@@ -415,6 +418,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agent": convert_and_respect_annotation_metadata(object_=agent, annotation=RcsAgent, direction="write"),
@@ -542,6 +546,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/rcs/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -648,6 +653,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/rcs/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -746,6 +752,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/rcs/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -837,6 +844,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/rcs/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -931,6 +939,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/rcs/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -1039,7 +1048,7 @@ class AsyncRawRcsClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/rcs/submit).
         </Note>
@@ -1093,6 +1102,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/rcs",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agent": convert_and_respect_annotation_metadata(object_=agent, annotation=RcsAgent, direction="write"),
@@ -1220,6 +1230,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/rcs/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -1326,6 +1337,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/rcs/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
