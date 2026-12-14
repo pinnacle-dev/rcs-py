@@ -83,6 +83,7 @@ def test_create_and_connect_creates_call_and_stream_token() -> None:
     socket = client.voice.create_and_connect(
         from_="+14155559876",
         to="+14155551234",
+        idempotency_key="4f56d61d-8f58-4a2f-b3f0-9c821cf19f3a",
         record=True,
         metadata={"customer_id": "cus_123"},
         socket=FakeSocket,
@@ -96,6 +97,7 @@ def test_create_and_connect_creates_call_and_stream_token() -> None:
         {
             "from_": "+14155559876",
             "to": "+14155551234",
+            "idempotency_key": "4f56d61d-8f58-4a2f-b3f0-9c821cf19f3a",
             "record": True,
             "metadata": {"customer_id": "cus_123"},
             "request_options": None,

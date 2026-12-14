@@ -23,6 +23,7 @@ class EnhancedVoice:
         to: str,
         from_: str,
         record: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         metadata: typing.Optional[CallMetadata] = OMIT,
         token: typing.Optional[typing.Mapping[str, typing.Any]] = None,
         protocols: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -34,6 +35,7 @@ class EnhancedVoice:
             to=to,
             from_=from_,
             record=record,
+            idempotency_key=idempotency_key,
             metadata=metadata,
             request_options=request_options,
         )
@@ -97,6 +99,7 @@ class AsyncEnhancedVoice:
         to: str,
         from_: str,
         record: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         metadata: typing.Optional[CallMetadata] = OMIT,
         token: typing.Optional[typing.Mapping[str, typing.Any]] = None,
         protocols: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -108,6 +111,7 @@ class AsyncEnhancedVoice:
             to=to,
             from_=from_,
             record=record,
+            idempotency_key=idempotency_key,
             metadata=metadata,
             request_options=request_options,
         )
