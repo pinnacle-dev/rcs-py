@@ -52,6 +52,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences/contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             json={
                 "id": id,
@@ -162,6 +163,7 @@ class RawContactsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "audiences/contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "id": id,
@@ -276,6 +278,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences/contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="DELETE",
             json={
                 "id": id,
@@ -386,6 +389,7 @@ class AsyncRawContactsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "audiences/contacts",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "id": id,

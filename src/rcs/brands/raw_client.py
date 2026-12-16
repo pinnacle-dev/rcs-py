@@ -79,6 +79,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "brands/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additional_info": additional_info,
@@ -228,6 +229,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "brands",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "address": address,
@@ -341,6 +343,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "hideEIN": hide_ein,
@@ -439,6 +442,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(brand_id)}/submit",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -595,6 +599,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "brands/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "address": address,
@@ -699,6 +704,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(brand_id)}/vet",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "type": "EXTERNAL",
@@ -839,6 +845,7 @@ class RawBrandsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "brands/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -941,6 +948,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "brands/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additional_info": additional_info,
@@ -1090,6 +1098,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "brands",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "address": address,
@@ -1203,6 +1212,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             params={
                 "hideEIN": hide_ein,
@@ -1301,6 +1311,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(brand_id)}/submit",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -1457,6 +1468,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "brands/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "address": address,
@@ -1561,6 +1573,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"brands/{jsonable_encoder(brand_id)}/vet",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "type": "EXTERNAL",
@@ -1701,6 +1714,7 @@ class AsyncRawBrandsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "brands/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

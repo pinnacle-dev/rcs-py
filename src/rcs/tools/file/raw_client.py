@@ -68,6 +68,7 @@ class RawFileClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/files/upload",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "contentType": content_type,
@@ -167,6 +168,7 @@ class RawFileClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/files/refresh",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "urls": urls,
@@ -283,6 +285,7 @@ class AsyncRawFileClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/files/upload",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "contentType": content_type,
@@ -382,6 +385,7 @@ class AsyncRawFileClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/files/refresh",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "urls": urls,

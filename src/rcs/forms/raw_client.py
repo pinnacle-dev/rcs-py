@@ -51,6 +51,7 @@ class RawFormsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -166,6 +167,7 @@ class RawFormsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "name": name,
@@ -273,6 +275,7 @@ class RawFormsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "forms/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -380,6 +383,7 @@ class RawFormsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "forms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "name": name,
@@ -463,7 +467,7 @@ class RawFormsClient:
 
         When `to` is omitted, no message is sent — `submission.to` and `message_id` are both `null` — which is useful for embedding the URL in your own outreach.
 
-        On completion, a `FORM.SUBMISSION` webhook event is delivered to webhooks subscribed to the sender. See [Receiving Messages and User Events](/guides/messages/receiving).
+        On completion, a `FORM.SUBMISSION` webhook event is delivered to webhooks subscribed to the sender. See [Receiving Message, Call, and User Events](/guides/messages/receiving).
 
         Parameters
         ----------
@@ -479,6 +483,7 @@ class RawFormsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "forms/send",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(object_=request, annotation=SendFormParams, direction="write"),
             headers={
@@ -571,6 +576,7 @@ class AsyncRawFormsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -686,6 +692,7 @@ class AsyncRawFormsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"forms/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="PATCH",
             json={
                 "name": name,
@@ -793,6 +800,7 @@ class AsyncRawFormsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "forms/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -900,6 +908,7 @@ class AsyncRawFormsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "forms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "name": name,
@@ -983,7 +992,7 @@ class AsyncRawFormsClient:
 
         When `to` is omitted, no message is sent — `submission.to` and `message_id` are both `null` — which is useful for embedding the URL in your own outreach.
 
-        On completion, a `FORM.SUBMISSION` webhook event is delivered to webhooks subscribed to the sender. See [Receiving Messages and User Events](/guides/messages/receiving).
+        On completion, a `FORM.SUBMISSION` webhook event is delivered to webhooks subscribed to the sender. See [Receiving Message, Call, and User Events](/guides/messages/receiving).
 
         Parameters
         ----------
@@ -999,6 +1008,7 @@ class AsyncRawFormsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "forms/send",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json=convert_and_respect_annotation_metadata(object_=request, annotation=SendFormParams, direction="write"),
             headers={

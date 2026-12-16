@@ -66,6 +66,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/dlc/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -157,6 +158,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/dlc/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -252,6 +254,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"campaigns/dlc/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -347,7 +350,7 @@ class RawDlcClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/10-dlc/submit).
 
@@ -401,6 +404,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/dlc",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "autoRenew": auto_renew,
@@ -530,6 +534,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/dlc/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -636,6 +641,7 @@ class RawDlcClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "campaigns/dlc/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -734,6 +740,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/dlc/autofill",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -825,6 +832,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/dlc/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -920,6 +928,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"campaigns/dlc/submit/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             request_options=request_options,
         )
@@ -1015,7 +1024,7 @@ class AsyncRawDlcClient:
         <Note>
         **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
 
-        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+        **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
 
         All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/10-dlc/submit).
 
@@ -1069,6 +1078,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/dlc",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "autoRenew": auto_renew,
@@ -1198,6 +1208,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/dlc/validate",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "additionalInfo": additional_info,
@@ -1304,6 +1315,7 @@ class AsyncRawDlcClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "campaigns/dlc/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

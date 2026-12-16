@@ -67,6 +67,7 @@ class RawSmsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/send/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -195,6 +196,7 @@ class RawSmsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/validate/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "text": text,
@@ -307,6 +309,7 @@ class AsyncRawSmsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/send/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "from": from_,
@@ -435,6 +438,7 @@ class AsyncRawSmsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/validate/sms",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "text": text,

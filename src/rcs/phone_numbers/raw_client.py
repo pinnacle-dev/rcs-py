@@ -79,6 +79,7 @@ class RawPhoneNumbersClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/search",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "features": features,
@@ -185,6 +186,7 @@ class RawPhoneNumbersClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/buy",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "numbers": numbers,
@@ -310,6 +312,7 @@ class RawPhoneNumbersClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/details",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phone": phone,
@@ -431,6 +434,7 @@ class RawPhoneNumbersClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "phone-numbers/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -538,6 +542,7 @@ class AsyncRawPhoneNumbersClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/search",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "features": features,
@@ -644,6 +649,7 @@ class AsyncRawPhoneNumbersClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/buy",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "numbers": numbers,
@@ -769,6 +775,7 @@ class AsyncRawPhoneNumbersClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/details",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phone": phone,
@@ -890,6 +897,7 @@ class AsyncRawPhoneNumbersClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "phone-numbers/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

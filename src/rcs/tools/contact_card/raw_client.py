@@ -59,6 +59,7 @@ class RawContactCardClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/contact-card",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "id": id,
@@ -219,6 +220,7 @@ class RawContactCardClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "tools/contact-card/upsert",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "photo": photo,
@@ -346,6 +348,7 @@ class AsyncRawContactCardClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/contact-card",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "id": id,
@@ -506,6 +509,7 @@ class AsyncRawContactCardClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "tools/contact-card/upsert",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "photo": photo,

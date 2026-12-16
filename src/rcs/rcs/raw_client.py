@@ -52,6 +52,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"rcs/{jsonable_encoder(agent_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -161,6 +162,7 @@ class RawRcsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "rcs/capabilities",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumbers": phone_numbers,
@@ -276,12 +278,13 @@ class RawRcsClient:
             Response containing the generated RCS service id and/or url.
 
             You can always create a link with the service id that is returned using the format:
-            ```
+            ```text
             sms://{PHONE_NUMBER}?service_id={SERVICE_ID}&body={URL_ENCODED_BODY}
             ```
         """
         _response = self._client_wrapper.httpx_client.request(
             "rcs/link",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agentId": agent_id,
@@ -404,6 +407,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"rcs/{jsonable_encoder(agent_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -513,6 +517,7 @@ class AsyncRawRcsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "rcs/capabilities",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "phoneNumbers": phone_numbers,
@@ -628,12 +633,13 @@ class AsyncRawRcsClient:
             Response containing the generated RCS service id and/or url.
 
             You can always create a link with the service id that is returned using the format:
-            ```
+            ```text
             sms://{PHONE_NUMBER}?service_id={SERVICE_ID}&body={URL_ENCODED_BODY}
             ```
         """
         _response = await self._client_wrapper.httpx_client.request(
             "rcs/link",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "agentId": agent_id,

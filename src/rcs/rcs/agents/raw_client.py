@@ -57,6 +57,7 @@ class RawAgentsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "rcs/agents/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -157,6 +158,7 @@ class AsyncRawAgentsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "rcs/agents/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

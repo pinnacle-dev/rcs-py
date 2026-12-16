@@ -7,6 +7,7 @@ from ...core.pydantic_utilities import parse_obj_as
 from ...errors.bad_request_error import BadRequestError
 from ...errors.unauthorized_error import UnauthorizedError
 from ...messages.client import AsyncMessagesClient, MessagesClient
+from ...types.call_status_event import CallStatusEvent
 from ...types.campaign_status_event import CampaignStatusEvent
 from ...types.error import Error
 from ...types.form_submission_event import FormSubmissionEvent
@@ -52,7 +53,7 @@ class EnhancedMessages(MessagesClient):
 
     def process(
         self, req: PinnacleRequest, secret: Optional[str] = None
-    ) -> Union[MessageEvent, UserEvent, FormSubmissionEvent, CampaignStatusEvent]:
+    ) -> Union[MessageEvent, UserEvent, FormSubmissionEvent, CampaignStatusEvent, CallStatusEvent]:
         """Process incoming webhook request from any supported framework.
 
         Args:
@@ -60,7 +61,7 @@ class EnhancedMessages(MessagesClient):
             secret: Optional webhook secret. Uses PINNACLE_SIGNING_SECRET env var if not provided.
 
         Returns:
-            MessageEvent | UserEvent | FormSubmissionEvent | CampaignStatusEvent: The validated and parsed webhook event.
+            MessageEvent | UserEvent | FormSubmissionEvent | CampaignStatusEvent | CallStatusEvent: The validated and parsed webhook event.
 
         Raises:
             UnauthorizedError: If webhook signature is invalid or missing
@@ -78,6 +79,8 @@ class EnhancedMessages(MessagesClient):
                 return parse_obj_as(FormSubmissionEvent, body)
             if event_type == "CAMPAIGN.STATUS":
                 return parse_obj_as(CampaignStatusEvent, body)
+            if event_type == "CALL.STATUS":
+                return parse_obj_as(CallStatusEvent, body)
             return parse_obj_as(MessageEvent, body)
         except Exception as e:
             raise BadRequestError(body=f"Invalid message event format: {str(e)}")
@@ -91,7 +94,7 @@ class AsyncEnhancedMessages(AsyncMessagesClient):
 
     async def process(
         self, req: PinnacleRequest, secret: Optional[str] = None
-    ) -> Union[MessageEvent, UserEvent, FormSubmissionEvent, CampaignStatusEvent]:
+    ) -> Union[MessageEvent, UserEvent, FormSubmissionEvent, CampaignStatusEvent, CallStatusEvent]:
         """Process incoming webhook request from any supported async framework.
 
         Args:
@@ -99,7 +102,7 @@ class AsyncEnhancedMessages(AsyncMessagesClient):
             secret: Optional webhook secret. Uses PINNACLE_SIGNING_SECRET env var if not provided.
 
         Returns:
-            MessageEvent | UserEvent | FormSubmissionEvent | CampaignStatusEvent: The validated and parsed webhook event.
+            MessageEvent | UserEvent | FormSubmissionEvent | CampaignStatusEvent | CallStatusEvent: The validated and parsed webhook event.
 
         Raises:
             UnauthorizedError: If webhook signature is invalid or missing
@@ -117,6 +120,8 @@ class AsyncEnhancedMessages(AsyncMessagesClient):
                 return parse_obj_as(FormSubmissionEvent, body)
             if event_type == "CAMPAIGN.STATUS":
                 return parse_obj_as(CampaignStatusEvent, body)
+            if event_type == "CALL.STATUS":
+                return parse_obj_as(CallStatusEvent, body)
             return parse_obj_as(MessageEvent, body)
         except Exception as e:
             raise BadRequestError(body=f"Invalid message event format: {str(e)}")

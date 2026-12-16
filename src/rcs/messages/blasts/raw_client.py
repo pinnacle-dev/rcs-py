@@ -60,6 +60,7 @@ class RawBlastsClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/blasts/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -165,6 +166,7 @@ class AsyncRawBlastsClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/blasts/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

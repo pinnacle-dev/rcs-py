@@ -55,6 +55,7 @@ class RawMessagesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"messages/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -161,6 +162,7 @@ class RawMessagesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/react",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "messageId": message_id,
@@ -326,6 +328,7 @@ class RawMessagesClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "messages/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -420,6 +423,7 @@ class AsyncRawMessagesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"messages/{jsonable_encoder(id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -526,6 +530,7 @@ class AsyncRawMessagesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/react",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "messageId": message_id,
@@ -691,6 +696,7 @@ class AsyncRawMessagesClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "messages/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,

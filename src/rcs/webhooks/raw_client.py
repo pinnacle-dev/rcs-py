@@ -53,6 +53,7 @@ class RawWebhooksClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "webhooks",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "identifiers": identifiers,
@@ -155,6 +156,7 @@ class RawWebhooksClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "webhooks/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -278,6 +280,7 @@ class RawWebhooksClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "webhooks/attach",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "senders": senders,
@@ -380,6 +383,7 @@ class RawWebhooksClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             "webhooks/detach",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "webhookId": webhook_id,
@@ -479,6 +483,7 @@ class AsyncRawWebhooksClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "webhooks",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "identifiers": identifiers,
@@ -581,6 +586,7 @@ class AsyncRawWebhooksClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "webhooks/list",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "pageIndex": page_index,
@@ -704,6 +710,7 @@ class AsyncRawWebhooksClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "webhooks/attach",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "senders": senders,
@@ -806,6 +813,7 @@ class AsyncRawWebhooksClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             "webhooks/detach",
+            base_url=self._client_wrapper.get_environment().base,
             method="POST",
             json={
                 "webhookId": webhook_id,

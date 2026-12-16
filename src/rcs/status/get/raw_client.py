@@ -48,6 +48,7 @@ class RawGetClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"status/brand/{jsonable_encoder(brand_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -153,6 +154,7 @@ class RawGetClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"status/toll-free-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -258,6 +260,7 @@ class RawGetClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"status/dlc-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -363,6 +366,7 @@ class RawGetClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"status/rcs-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -470,6 +474,7 @@ class RawGetClient:
         """
         _response = self._client_wrapper.httpx_client.request(
             f"status/phone-number/{jsonable_encoder(phone_number)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -580,6 +585,7 @@ class AsyncRawGetClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"status/brand/{jsonable_encoder(brand_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -685,6 +691,7 @@ class AsyncRawGetClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"status/toll-free-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -790,6 +797,7 @@ class AsyncRawGetClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"status/dlc-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -895,6 +903,7 @@ class AsyncRawGetClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"status/rcs-campaign/{jsonable_encoder(campaign_id)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
@@ -1002,6 +1011,7 @@ class AsyncRawGetClient:
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"status/phone-number/{jsonable_encoder(phone_number)}",
+            base_url=self._client_wrapper.get_environment().base,
             method="GET",
             request_options=request_options,
         )
